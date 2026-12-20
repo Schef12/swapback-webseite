@@ -1,11 +1,49 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swapback – KI nutzen, ohne Kundendaten preiszugeben</title>
 <meta name="description" content="Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://swapback.ch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swapback">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://swapback.ch/">
+<meta property="og:title" content="Swapback – KI nutzen, ohne Kundendaten preiszugeben">
+<meta property="og:description" content="Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor die Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
+<meta property="og:image" content="https://swapback.ch/og-bild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swapback: KI nutzen, ohne Kundendaten preiszugeben">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://swapback.ch/#h5labs",
+      "name": "H5Labs",
+      "url": "https://swapback.ch/",
+      "email": "h5.labs@hotmail.com",
+      "address": {"@type": "PostalAddress", "streetAddress": "Libellenstrasse 21", "postalCode": "6004", "addressLocality": "Luzern", "addressCountry": "CH"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Swapback",
+      "url": "https://swapback.ch/",
+      "description": "Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "inLanguage": "de-CH",
+      "publisher": {"@id": "https://swapback.ch/#h5labs"},
+      "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "CHF", "description": "Einmalig, ohne Abo. 15 Tage gratis testen."}
+    }
+  ]
+}
+</script>
 <style>
 /* Keine fremden Schriften oder Skripte: die Seite lädt nichts von anderen Servern */
 :root{
@@ -104,7 +142,7 @@ footer a{color:var(--weich)}
 
 <header>
   <div class="breite">
-    <a class="logo" href="#"><svg><use href="#schild"/></svg>Swapback</a>
+    <a class="logo" href="/"><svg aria-hidden="true"><use href="#schild"/></svg>Swapback</a>
     <nav>
       <a href="#so-gehts">So funktioniert's</a>
       <a href="#vertrauen">Sicherheit</a>
@@ -162,14 +200,14 @@ footer a{color:var(--weich)}
       <h2>Was geschützt wird</h2>
       <p class="unter">Erkannt wird Deutsch, Schweizerdeutsch, Französisch und Italienisch, auch in Listen, Tabellen und Chats.</p>
       <div class="raster">
-        <div class="karte"><div class="symbol"><svg><use href="#person"/></svg></div><h3>Namen</h3><p>Vor- und Nachnamen, auch in Mundart und in Listen.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen, Wohnorte und Geburtsorte.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#telefon"/></svg></div><h3>Telefon und E-Mail</h3><p>Auch ausgeschrieben, z. B. «anna at firma punkt ch».</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#herz"/></svg></div><h3>Gesundheit</h3><p>Diagnosen und Krankheiten, die sich auf eine Person beziehen.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und Servernamen.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#etikett"/></svg></div><h3>Eigene Begriffe</h3><p>Kundennamen, Projektnamen oder Produktnamen, die du selbst einträgst.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#person"/></svg></div><h3>Namen</h3><p>Vor- und Nachnamen, auch in Mundart und in Listen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen, Wohnorte und Geburtsorte.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#telefon"/></svg></div><h3>Telefon und E-Mail</h3><p>Auch ausgeschrieben, z. B. «anna at firma punkt ch».</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#herz"/></svg></div><h3>Gesundheit</h3><p>Diagnosen und Krankheiten, die sich auf eine Person beziehen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und Servernamen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#etikett"/></svg></div><h3>Eigene Begriffe</h3><p>Kundennamen, Projektnamen oder Produktnamen, die du selbst einträgst.</p></div>
       </div>
     </div>
   </section>
@@ -178,10 +216,10 @@ footer a{color:var(--weich)}
     <div class="breite">
       <h2>Warum du ihr vertrauen kannst</h2>
       <div class="raster">
-        <div class="karte"><div class="symbol"><svg><use href="#computer"/></svg></div><h3>Läuft bei dir</h3><p>Die Erkennung passiert auf deinem Computer. Deine Texte gehen nicht über unsere Server, sondern nur mit Codes direkt an die KI, die du gewählt hast.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#auge"/></svg></div><h3>Du siehst alles</h3><p>Vor dem Senden zeigt die Vorschau, was die KI bekommt. Was fehlt, markierst du mit einem Klick.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#schloss"/></svg></div><h3>Nie mitgeschickt</h3><p>Welcher Code zu welchem Namen gehört, weiss nur dein Computer. Die KI bekommt diese Liste nie zu sehen.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#schild"/></svg></div><h3>Doppelt geprüft</h3><p>Auf Wunsch prüft zusätzlich eine kleine KI auf deinem Computer jede Nachricht. Auch dabei verlässt nichts den Computer.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#computer"/></svg></div><h3>Läuft bei dir</h3><p>Die Erkennung passiert auf deinem Computer. Deine Texte gehen nicht über unsere Server, sondern nur mit Codes direkt an die KI, die du gewählt hast.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#auge"/></svg></div><h3>Du siehst alles</h3><p>Vor dem Senden zeigt die Vorschau, was die KI bekommt. Was fehlt, markierst du mit einem Klick.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schloss"/></svg></div><h3>Nie mitgeschickt</h3><p>Welcher Code zu welchem Namen gehört, weiss nur dein Computer. Die KI bekommt diese Liste nie zu sehen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schild"/></svg></div><h3>Doppelt geprüft</h3><p>Auf Wunsch prüft zusätzlich eine kleine KI auf deinem Computer jede Nachricht. Auch dabei verlässt nichts den Computer.</p></div>
       </div>
 
       <h3 style="margin-top:44px">Ehrliche Zahlen aus unseren Tests</h3>
@@ -212,9 +250,9 @@ footer a{color:var(--weich)}
     <div class="breite">
       <h2>Und noch mehr</h2>
       <div class="raster">
-        <div class="karte"><div class="symbol"><svg><use href="#dokument"/></svg></div><h3>Word und Excel</h3><p>Briefe, Listen und Tabellen direkt als Word- oder Excel-Datei speichern.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#dokument"/></svg></div><h3>Dateien lesen</h3><p>PDF, Word, Excel, Text und Code anhängen. Auch darin wird geschützt.</p></div>
-        <div class="karte"><div class="symbol"><svg><use href="#computer"/></svg></div><h3>Eigenes Programm</h3><p>Ein Fenster, ein Symbol in der Taskleiste. Hell oder dunkel.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#dokument"/></svg></div><h3>Word und Excel</h3><p>Briefe, Listen und Tabellen direkt als Word- oder Excel-Datei speichern.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#dokument"/></svg></div><h3>Dateien lesen</h3><p>PDF, Word, Excel, Text und Code anhängen. Auch darin wird geschützt.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#computer"/></svg></div><h3>Eigenes Programm</h3><p>Ein Fenster, ein Symbol in der Taskleiste. Hell oder dunkel.</p></div>
       </div>
     </div>
   </section>
