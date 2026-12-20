@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapback – KI nutzen, ohne Kundendaten preiszugeben</title>
+<meta name="description" content="Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Keine fremden Schriften oder Skripte: die Seite lädt nichts von anderen Servern */
+:root{
+  --gruen:#0b7a68; --gruen-dunkel:#085c4f; --gruen-hell:#e6f3f0;
+  --text:#14201d; --weich:#55625e; --linie:#dfe5e3; --flaeche:#f6f8f7; --karte:#fff;
+  --code:#8a4b00; --code-bg:#fff3e0; --wert:#0b5cad; --wert-bg:#e8f1fb;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --text:#e7eeec; --weich:#a3b1ad; --linie:#2a3533; --flaeche:#121917; --karte:#1a2320;
+         --gruen-hell:#12302a; --code:#ffb35c; --code-bg:#3a2a14; --wert:#8cc0ff; --wert-bg:#16283d; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--flaeche)}
+a{color:var(--gruen)}
+.breite{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--flaeche) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+header .breite{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{color:var(--weich);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--text)}
+.knopf{display:inline-block;white-space:nowrap;background:var(--gruen);color:#fff!important;padding:11px 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.knopf:hover{background:var(--gruen-dunkel)}
+.knopf.leer{background:transparent;color:var(--gruen)!important;border:1.5px solid var(--gruen)}
+section{padding:72px 0}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 20px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:20px;color:var(--weich);max-width:640px;margin:0 0 30px}
+.unter{color:var(--weich);max-width:680px;margin:0 0 36px}
+.held{padding:84px 0 56px}
+.held .knoepfe{display:flex;gap:12px;flex-wrap:wrap}
+.held small{display:block;margin-top:14px;color:var(--weich);font-size:14px}
+/* Vorher / nachher */
+.ablauf{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:48px}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:20px 22px}
+.karte .titel{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--weich);margin-bottom:10px}
+.karte p{margin:0;font-size:16px}
+.pfeil{display:flex;align-items:center;color:var(--gruen);font-size:26px}
+.wert{background:var(--wert-bg);color:var(--wert);border-radius:5px;padding:0 4px;font-weight:600}
+.code{background:var(--code-bg);color:var(--code);border-radius:5px;padding:0 4px;font:600 14px ui-monospace,Consolas,monospace}
+.mitte{border-color:var(--gruen);box-shadow:0 0 0 3px var(--gruen-hell)}
+/* Raster */
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.raster .karte p{color:var(--weich);font-size:15.5px}
+.symbol{width:38px;height:38px;border-radius:10px;background:var(--gruen-hell);color:var(--gruen);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.symbol svg{width:20px;height:20px}
+.schritte{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.schritte .karte::before{counter-increment:s;content:counter(s);display:flex;width:32px;height:32px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+.hell{background:var(--karte);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+/* Zahlen */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}
+.zahl{font-size:40px;font-weight:800;color:var(--gruen);line-height:1}
+.zahl+div{color:var(--weich);font-size:15px;margin-top:8px}
+.hinweis{border-left:4px solid var(--gruen);background:var(--gruen-hell);padding:14px 18px;border-radius:0 10px 10px 0;max-width:760px}
+/* Fragen */
+details{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:16px 20px;margin-bottom:10px;max-width:820px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--weich)}
+.aufruf{background:var(--gruen);color:#fff;border-radius:22px;padding:48px;text-align:center}
+.aufruf h2{color:#fff}
+.aufruf p{max-width:620px;margin:0 auto 26px;opacity:.92}
+.aufruf .knopf{background:#fff;color:var(--gruen)!important}
+.platzhalter{display:inline-block;margin-top:14px;font-size:14px;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:8px}
+footer{padding:36px 0;color:var(--weich);font-size:14px}
+footer .breite{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--weich)}
+@media (max-width:820px){
+  nav a:not(.knopf){display:none}
+  nav .knopf{padding:8px 14px;font-size:14px}
+  .ablauf{grid-template-columns:1fr}
+  .pfeil{justify-content:center;transform:rotate(90deg)}
+  .aufruf{padding:32px 22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="schild" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b7a68"/><path d="M16 6l8 3v6.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V9z" fill="#fff"/><path d="M12.2 15.8l2.7 2.7 5-5.3" fill="none" stroke="#0b7a68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ort" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="telefon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="karte" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="herz" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="schluessel" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12l9-9M17 6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="klammern" viewBox="0 0 24 24"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="etikett" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="computer" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="auge" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="schloss" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="dokument" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13h7M9 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <div class="breite">
+    <a class="logo" href="#"><svg><use href="#schild"/></svg>Swapback</a>
+    <nav>
+      <a href="#so-gehts">So funktioniert's</a>
+      <a href="#vertrauen">Sicherheit</a>
+      <a href="#fuer-wen">Für wen</a>
+      <a href="#fragen">Fragen</a>
+      <a class="knopf" href="#kaufen">Gratis testen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="held">
+    <div class="breite">
+      <h1>KI nutzen, ohne Kunden&shy;daten preiszugeben.</h1>
+      <p class="lead">Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor deine Nachricht an ChatGPT, Gemini oder Claude geht. In der Antwort stehen wieder die echten Angaben. Alles läuft auf deinem eigenen Computer.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="#kaufen">Gratis testen</a>
+        <a class="knopf leer" href="#so-gehts">So funktioniert's</a>
+      </div>
+      <small>Für Windows 10 und 11 · 15 Tage gratis, danach einmalig CHF 19 · Mit deinem eigenen KI-Zugang</small>
+
+      <div class="ablauf" aria-label="Beispiel: was du schreibst, was die KI sieht, was du zurückbekommst">
+        <div class="karte">
+          <div class="titel">Das schreibst du</div>
+          <p>Schreib eine freundliche Erinnerung an <span class="wert">Sandra Keller</span>, <span class="wert">Bahnhofstrasse 12</span>, <span class="wert">6003 Luzern</span>. Ihre Rechnung über 480 Franken ist seit 30 Tagen offen.</p>
+        </div>
+        <div class="pfeil" aria-hidden="true">→</div>
+        <div class="karte mitte">
+          <div class="titel">Das sieht die KI</div>
+          <p>Schreib eine freundliche Erinnerung an <span class="code">PERS4F2A91</span>, <span class="code">ADDR7C03E2</span>, <span class="code">ADDR19B6D4</span>. Ihre Rechnung über 480 Franken ist seit 30 Tagen offen.</p>
+        </div>
+        <div class="pfeil" aria-hidden="true">→</div>
+        <div class="karte">
+          <div class="titel">Das bekommst du zurück</div>
+          <p>Liebe <span class="wert">Frau Keller</span><br>Gerne erinnern wir Sie an unsere Rechnung über 480 Franken …</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="so-gehts" class="hell">
+    <div class="breite">
+      <h2>So funktioniert's</h2>
+      <p class="unter">Du arbeitest wie gewohnt mit der KI. Swapback steht dazwischen und passt auf.</p>
+      <div class="schritte">
+        <div class="karte"><h3>Schreiben</h3><p>Du schreibst deine Frage oder hängst eine Datei an: Mail, Liste, PDF, Word, Excel oder Programmcode.</p></div>
+        <div class="karte"><h3>Prüfen</h3><p>Vertrauliche Angaben werden auf deinem Computer durch Codes ersetzt. In der Vorschau siehst du genau, was die KI zu sehen bekommt.</p></div>
+        <div class="karte"><h3>Antwort erhalten</h3><p>Die Antwort kommt mit den echten Namen zurück. Auf Wunsch gleich als Word- oder Excel-Dokument.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="was">
+    <div class="breite">
+      <h2>Was geschützt wird</h2>
+      <p class="unter">Erkannt wird Deutsch, Schweizerdeutsch, Französisch und Italienisch, auch in Listen, Tabellen und Chats.</p>
+      <div class="raster">
+        <div class="karte"><div class="symbol"><svg><use href="#person"/></svg></div><h3>Namen</h3><p>Vor- und Nachnamen, auch in Mundart und in Listen.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen, Wohnorte und Geburtsorte.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#telefon"/></svg></div><h3>Telefon und E-Mail</h3><p>Auch ausgeschrieben, z. B. «anna at firma punkt ch».</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#herz"/></svg></div><h3>Gesundheit</h3><p>Diagnosen und Krankheiten, die sich auf eine Person beziehen.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und Servernamen.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#etikett"/></svg></div><h3>Eigene Begriffe</h3><p>Kundennamen, Projektnamen oder Produktnamen, die du selbst einträgst.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vertrauen" class="hell">
+    <div class="breite">
+      <h2>Warum du ihr vertrauen kannst</h2>
+      <div class="raster">
+        <div class="karte"><div class="symbol"><svg><use href="#computer"/></svg></div><h3>Läuft bei dir</h3><p>Die Erkennung passiert auf deinem Computer. Deine Texte gehen nicht über unsere Server, sondern nur mit Codes direkt an die KI, die du gewählt hast.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#auge"/></svg></div><h3>Du siehst alles</h3><p>Vor dem Senden zeigt die Vorschau, was die KI bekommt. Was fehlt, markierst du mit einem Klick.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#schloss"/></svg></div><h3>Nie mitgeschickt</h3><p>Welcher Code zu welchem Namen gehört, weiss nur dein Computer. Die KI bekommt diese Liste nie zu sehen.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#schild"/></svg></div><h3>Doppelt geprüft</h3><p>Auf Wunsch prüft zusätzlich eine kleine KI auf deinem Computer jede Nachricht. Auch dabei verlässt nichts den Computer.</p></div>
+      </div>
+
+      <h3 style="margin-top:44px">Ehrliche Zahlen aus unseren Tests</h3>
+      <div class="zahlen">
+        <div class="karte"><div class="zahl">91–99 %</div><div>der vertraulichen Angaben erkannt, nur mit festen Regeln, je nach Art des Textes</div></div>
+        <div class="karte"><div class="zahl">≈ 98 %</div><div>mit der zusätzlichen Prüfung durch die lokale KI</div></div>
+        <div class="karte"><div class="zahl">2–4 %</div><div>der Wörter werden unnötig ersetzt, z. B. «Support» oder «Teamleiter».</div></div>
+      </div>
+      <p class="hinweis">Keine Software erkennt alles. Darum zeigt Swapback vor jedem Senden, was rausgeht, und lässt dich ergänzen. Gemessen an rund 700 erfundenen Testtexten: Mails, Arztberichte, Listen, Chats in Mundart.</p>
+    </div>
+  </section>
+
+  <section id="fuer-wen">
+    <div class="breite">
+      <h2>Für wen</h2>
+      <p class="unter">Für alle, die mit KI schneller arbeiten wollen, aber mit Daten anderer Leute zu tun haben.</p>
+      <div class="raster">
+        <div class="karte"><h3>Treuhand und Buchhaltung</h3><p>Mails an Kunden, Zusammenfassungen von Unterlagen, Tabellen mit Namen und Konten.</p></div>
+        <div class="karte"><h3>Praxen und Therapie</h3><p>Berichte und Briefe, ohne dass Namen und Diagnosen bei der KI landen.</p></div>
+        <div class="karte"><h3>Vereine</h3><p>Mitgliederlisten, Einladungen und Helferpläne.</p></div>
+        <div class="karte"><h3>Büros und KMU</h3><p>Offerten, Protokolle und Kundenkorrespondenz.</p></div>
+        <div class="karte"><h3>Entwicklerinnen und Entwickler</h3><p>Hilfe beim Code, ohne Passwörter, Servernamen und Firmenlogik preiszugeben.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hell">
+    <div class="breite">
+      <h2>Und noch mehr</h2>
+      <div class="raster">
+        <div class="karte"><div class="symbol"><svg><use href="#dokument"/></svg></div><h3>Word und Excel</h3><p>Briefe, Listen und Tabellen direkt als Word- oder Excel-Datei speichern.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#dokument"/></svg></div><h3>Dateien lesen</h3><p>PDF, Word, Excel, Text und Code anhängen. Auch darin wird geschützt.</p></div>
+        <div class="karte"><div class="symbol"><svg><use href="#computer"/></svg></div><h3>Eigenes Programm</h3><p>Ein Fenster, ein Symbol in der Taskleiste. Hell oder dunkel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fragen">
+    <div class="breite">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama).</p></details>
+      <details><summary>Sieht Swapback meine Texte?</summary><p>Nein. Das Programm läuft auf deinem Computer. Es gibt keinen Server von Swapback, über den deine Texte gehen.</p></details>
+      <details><summary>Ist der Schutz hundertprozentig?</summary><p>Nein, das kann keine Software versprechen. Darum siehst du vor jedem Senden die Vorschau und kannst fehlende Angaben mit einem Klick schützen.</p></details>
+      <details><summary>Was brauche ich?</summary><p>Windows 10 oder 11. Für die zusätzliche Prüfung mit lokaler KI sind 16 GB Arbeitsspeicher empfohlen.</p></details>
+      <details><summary>Was kostet Swapback?</summary><p>Einmalig CHF 19 im Microsoft Store, ohne Abo. Vorher kannst du Swapback 15 Tage gratis testen. Dazu kommen die Kosten deines KI-Anbieters, die du direkt mit ihm abrechnest. Mit einem Modell auf deinem eigenen Computer (Ollama) fallen diese weg.</p></details>
+    </div>
+  </section>
+
+  <section id="kaufen">
+    <div class="breite">
+      <div class="aufruf">
+        <h2>Swapback im Microsoft Store</h2>
+        <p>15 Tage gratis testen, danach einmalig CHF 19. Installation und Updates laufen über den Microsoft Store.</p>
+        <!-- STORE-LINK: nach der Reservierung im Partner Center hier die Adresse apps.microsoft.com/detail/... eintragen -->
+        <a class="knopf" href="#STORE-LINK">Im Microsoft Store holen</a>
+        <div class="platzhalter">Fragen? Schreib an h5.labs@hotmail.com</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="breite">
+    <span>© 2026 H5Labs</span>
+    <a href="mailto:h5.labs@hotmail.com">h5.labs@hotmail.com</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </div>
+</footer>
+</body>
+</html>
