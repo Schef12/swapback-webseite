@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,13 +41,14 @@ li{margin:4px 0}
   <li>Texte und Dateien (z. B. PDF, Word, Excel), die du einfügst, liest das Programm auf deinem Computer. Vertrauliche Angaben wie Namen, Adressen, Telefonnummern, IBAN oder Gesundheitsangaben werden dort durch Codes ersetzt.</li>
   <li>Welcher Code zu welcher Angabe gehört, steht nur im Arbeitsspeicher deines Computers. Diese Zuordnung wird nirgends gespeichert und ist weg, sobald du Swapback schliesst.</li>
   <li>Swapback speichert nur Einstellungen auf deinem Computer: gewählter KI-Anbieter und Modell, Darstellung (hell oder dunkel) und ob die lokale Prüfung eingeschaltet ist. Sie liegen im Ordner des Programms in deinem Benutzerprofil und werden beim Deinstallieren entfernt.</li>
-  <li>Deinen API-Schlüssel speichert Swapback nicht. Er bleibt nur im Arbeitsspeicher, solange das Programm offen ist.</li>
+  <li>Deine API-Schlüssel merkt sich Swapback nur, wenn bei «Merken» ein Haken gesetzt ist (Grundeinstellung). Sie liegen dann in der Datei schluessel.dat im Programmordner, verschlüsselt mit deinem Windows-Konto; nur dieses Konto kann sie lesen. Mit «Vergessen» in den Einstellungen löschst du sie, beim Deinstallieren werden sie ebenfalls entfernt. Ohne Haken bleibt der Schlüssel nur im Arbeitsspeicher, solange das Programm offen ist.</li>
   <li>Verwendest du die zusätzliche Prüfung mit lokaler KI (Ollama), läuft auch diese auf deinem Computer. Ollama ist ein eigenständiges Programm eines anderen Anbieters; Swapback spricht nur mit dem Ollama auf deinem eigenen Computer.</li>
 </ul>
 <h3>Was an den KI-Anbieter geht</h3>
 <ul>
-  <li>Wenn du eine Nachricht sendest, geht sie mit den Codes direkt von deinem Computer an den KI-Anbieter, den du in den Einstellungen gewählt hast: Google (Gemini), OpenAI (ChatGPT) oder Anthropic (Claude). Wir sehen diese Nachrichten nicht.</li>
-  <li>Du verwendest dafür deinen eigenen Zugang beim Anbieter. Für die Verarbeitung dort gelten dessen Bedingungen und Datenschutzbestimmungen. Diese Anbieter sitzen in den USA; deine Nachricht kann darum in den USA oder anderen Ländern verarbeitet werden.</li>
+  <li>Wenn du eine Nachricht sendest, geht sie mit den Codes direkt von deinem Computer an den KI-Anbieter, den du in den Einstellungen gewählt hast: Google (Gemini), Groq, Mistral AI, OpenAI (ChatGPT) oder Anthropic (Claude). Hast du Schlüssel für zwei Anbieter eingetragen und ist einer überlastet oder sein Gratis-Kontingent aufgebraucht, geht die Nachricht automatisch an den anderen. Wir sehen diese Nachrichten nicht.</li>
+  <li>Im Gratis-Angebot dürfen manche Anbieter (zum Beispiel Google und Mistral) die gesendeten Texte zur Verbesserung ihrer KI verwenden. Sie bekommen aber nur die geschützten Texte mit Codes statt Namen.</li>
+  <li>Du verwendest dafür deinen eigenen Zugang beim Anbieter. Für die Verarbeitung dort gelten dessen Bedingungen und Datenschutzbestimmungen. Diese Anbieter sitzen in den USA, Mistral AI in Frankreich; deine Nachricht kann darum in den USA oder anderen Ländern verarbeitet werden.</li>
   <li>Die Antwort kommt mit den Codes zurück. Swapback setzt danach auf deinem Computer wieder die echten Angaben ein.</li>
   <li>Keine Erkennung ist vollständig. Swapback zeigt dir vor dem Senden, was die KI bekommt, und du kannst ergänzen. Verantwortlich für die gesendeten Inhalte bist du.</li>
 </ul>
@@ -69,7 +70,7 @@ li{margin:4px 0}
 <p>Ausgefüllte Feedback-Blätter verwenden wir nur, um Swapback zu verbessern. Bitte trage darin keine echten vertraulichen Angaben ein, sondern erfundene Beispiele. Auf Wunsch löschen wir deine Rückmeldung jederzeit.</p>
 
 <h2>7. Übermittlung ins Ausland</h2>
-<p>Die genannten Anbieter (Microsoft, GitHub, Google, OpenAI, Anthropic) sitzen in den USA. Die USA haben nach Ansicht des Bundesrats und der EU-Kommission nur für Unternehmen ein angemessenes Datenschutzniveau, die nach dem Swiss-U.S. bzw. EU-U.S. Data Privacy Framework zertifiziert sind. Die Übermittlung an den KI-Anbieter löst du selbst aus, wenn du eine Nachricht sendest.</p>
+<p>Die genannten Anbieter (Microsoft, GitHub, Google, Groq, OpenAI, Anthropic) sitzen in den USA; Mistral AI sitzt in Frankreich (EU). Die USA haben nach Ansicht des Bundesrats und der EU-Kommission nur für Unternehmen ein angemessenes Datenschutzniveau, die nach dem Swiss-U.S. bzw. EU-U.S. Data Privacy Framework zertifiziert sind. Die Übermittlung an den KI-Anbieter löst du selbst aus, wenn du eine Nachricht sendest.</p>
 
 <h2>8. Für Personen in der EU</h2>
 <p>Wohnst du in der EU oder im EWR, gilt zusätzlich die Datenschutz-Grundverordnung (DSGVO). Wir verarbeiten deine Daten, um deine Anfragen zu beantworten (Art. 6 Abs. 1 lit. b DSGVO) und um die Webseite sicher anzubieten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Du kannst dich bei der Datenschutzbehörde deines Landes beschweren.</p>
