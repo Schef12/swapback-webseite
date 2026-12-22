@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swapback – KI nutzen, ohne Kundendaten preiszugeben</title>
+<title>Swapback – KI nutzen, Kundendaten schützen</title>
 <meta name="description" content="Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://swapback.ch/">
@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="Swapback">
 <meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://swapback.ch/">
-<meta property="og:title" content="Swapback – KI nutzen, ohne Kundendaten preiszugeben">
+<meta property="og:title" content="Swapback – KI nutzen, Kundendaten schützen">
 <meta property="og:description" content="Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor die Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
 <meta property="og:image" content="https://swapback.ch/og-bild.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Swapback: KI nutzen, ohne Kundendaten preiszugeben">
+<meta property="og:image:alt" content="Swapback: KI nutzen, Kundendaten schützen">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -117,6 +117,7 @@ details ul{margin:8px 0 0;padding-left:20px;color:var(--weich)}
 footer{padding:36px 0;color:var(--weich);font-size:14px}
 footer .breite{display:flex;gap:20px;flex-wrap:wrap}
 footer a{color:var(--weich)}
+footer .marken{display:block;font-size:12px;margin-top:14px}
 @media (max-width:820px){
   nav a:not(.knopf){display:none}
   nav .knopf{padding:8px 14px;font-size:14px}
@@ -159,7 +160,7 @@ footer a{color:var(--weich)}
 <main>
   <section class="held">
     <div class="breite">
-      <h1>KI nutzen, ohne Kunden&shy;daten preiszugeben.</h1>
+      <h1>KI nutzen, Kunden&shy;daten schützen.</h1>
       <p class="lead">Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor deine Nachricht an ChatGPT, Gemini oder Claude geht. In der Antwort stehen wieder die echten Angaben. Alles läuft auf deinem eigenen Computer.</p>
       <div class="knoepfe">
         <a class="knopf" href="#kaufen">Gratis testen</a>
@@ -201,7 +202,7 @@ footer a{color:var(--weich)}
   <section id="was">
     <div class="breite">
       <h2>Was geschützt wird</h2>
-      <p class="unter">Erkannt wird Deutsch, Schweizerdeutsch, Französisch und Italienisch, auch in Listen, Tabellen und Chats.</p>
+      <p class="unter">Gemacht für Deutsch und Schweizerdeutsch, auch in Listen, Tabellen und Chats.</p>
       <div class="raster">
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#person"/></svg></div><h3>Namen</h3><p>Vor- und Nachnamen, auch in Mundart und in Listen.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen, Wohnorte und Geburtsorte.</p></div>
@@ -241,10 +242,10 @@ footer a{color:var(--weich)}
       <p class="unter">Für alle, die mit KI schneller arbeiten wollen, aber mit Daten anderer Leute zu tun haben.</p>
       <div class="raster">
         <div class="karte"><h3>Treuhand und Buchhaltung</h3><p>Mails an Kunden, Zusammenfassungen von Unterlagen, Tabellen mit Namen und Konten.</p></div>
-        <div class="karte"><h3>Praxen und Therapie</h3><p>Berichte und Briefe, ohne dass Namen und Diagnosen bei der KI landen.</p></div>
+        <div class="karte"><h3>Praxen und Therapie</h3><p>Berichte und Briefe, damit Namen und Diagnosen nicht bei der KI landen.</p></div>
         <div class="karte"><h3>Vereine</h3><p>Mitgliederlisten, Einladungen und Helferpläne.</p></div>
         <div class="karte"><h3>Büros und KMU</h3><p>Offerten, Protokolle und Kundenkorrespondenz.</p></div>
-        <div class="karte"><h3>Entwicklerinnen und Entwickler</h3><p>Hilfe beim Code, ohne Passwörter, Servernamen und Firmenlogik preiszugeben.</p></div>
+        <div class="karte"><h3>Entwicklerinnen und Entwickler</h3><p>Hilfe beim Code, ohne Passwörter und Servernamen mitzuschicken.</p></div>
       </div>
     </div>
   </section>
@@ -263,9 +264,10 @@ footer a{color:var(--weich)}
   <section id="fragen">
     <div class="breite">
       <h2>Häufige Fragen</h2>
-      <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama). Gemini kannst du mit einem Google-Konto gratis nutzen.</p></details>
+      <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama). Gemini kannst du mit einem Google-Konto gratis nutzen. Im Gratis-Angebot darf Google die gesendeten Texte zur Verbesserung seiner KI verwenden; es bekommt aber nur die Texte mit Codes.</p></details>
       <details><summary>Sieht Swapback meine Texte?</summary><p>Nein. Das Programm läuft auf deinem Computer. Es gibt keinen Server von Swapback, über den deine Texte gehen.</p></details>
       <details><summary>Ist der Schutz hundertprozentig?</summary><p>Nein, das kann keine Software versprechen. Darum siehst du vor jedem Senden die Vorschau und kannst fehlende Angaben mit einem Klick schützen.</p></details>
+      <details><summary>Darf ich damit Daten von Kunden oder Patienten mit KI bearbeiten?</summary><p>Das hängt von deinem Beruf, deinen Verträgen und den Daten ab, und das musst du selbst abklären. Swapback senkt das Risiko deutlich, macht die Daten aber nicht im rechtlichen Sinn anonym. Für Berufsgeheimnisse (zum Beispiel in Arztpraxen, Anwaltskanzleien oder Treuhand) ist Swapback ein Hilfsmittel, kein Freipass. Verantwortlich für das, was du sendest, bleibst du.</p></details>
       <details><summary>Was brauche ich?</summary><p>Windows 10 oder 11. Für die zusätzliche Prüfung mit lokaler KI sind 16 GB Arbeitsspeicher empfohlen.</p></details>
       <details><summary>Was kommt als Nächstes?</summary><p>Das nächste Update ist schon fertig und kommt bald über den Microsoft Store, für alle Käufer gratis:</p><ul><li>Zwei weitere KI-Anbieter, die du gratis nutzen kannst: Groq und Mistral (nur Anmeldung nötig).</li><li>Ein Knopf «Holen» neben dem Schlüsselfeld, der dich direkt zur Seite führt, wo du deinen API-Schlüssel bekommst.</li><li>Wenn du willst, merkt sich Swapback deine Schlüssel, verschlüsselt mit deinem Windows-Konto. Dann musst du sie nicht bei jedem Start neu eintragen.</li><li>Mit Schlüsseln für zwei Anbieter springt automatisch der zweite ein, wenn der erste überlastet ist.</li></ul></details>
       <details><summary>Was kostet Swapback?</summary><p>Einmalig CHF 19 im Microsoft Store, ohne Abo. Vorher kannst du Swapback 15 Tage gratis testen. Dazu kommen die Kosten deines KI-Anbieters, die du direkt mit ihm abrechnest. Mit einem Modell auf deinem eigenen Computer (Ollama) fallen diese weg.</p></details>
@@ -291,7 +293,9 @@ footer a{color:var(--weich)}
     <a href="mailto:h5.labs@hotmail.com">h5.labs@hotmail.com</a>
     <a href="impressum.html">Impressum</a>
     <a href="datenschutz.html">Datenschutz</a>
+    <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
   </div>
+  <p class="breite marken">ChatGPT ist eine Marke von OpenAI, Gemini von Google, Claude von Anthropic, Windows und Microsoft Store von Microsoft. Swapback ist mit diesen Unternehmen nicht verbunden.</p>
 </footer>
 </body>
 </html>
