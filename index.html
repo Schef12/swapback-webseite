@@ -41,7 +41,8 @@
       "publisher": {"@id": "https://swapback.ch/#h5labs"},
       "downloadUrl": "https://apps.microsoft.com/detail/9NBD7B1385G6",
       "offers": {"@type": "Offer", "url": "https://apps.microsoft.com/detail/9NBD7B1385G6", "price": "19.00", "priceCurrency": "CHF", "description": "Einmalig, ohne Abo. 15 Tage gratis testen."}
-    }
+    },
+    {"@type": "VideoObject", "name": "Swapback in 30 Sekunden erklärt", "description": "So schützt Swapback Kundendaten: Namen, Adressen und andere vertrauliche Angaben werden auf dem eigenen Computer durch Codes ersetzt, bevor eine Anfrage an ChatGPT, Gemini oder Claude geht.", "thumbnailUrl": "https://swapback.ch/video/swapback-erklaervideo.jpg", "contentUrl": "https://swapback.ch/video/swapback-erklaervideo.mp4", "uploadDate": "2026-12-23", "duration": "PT31S", "inLanguage": "de-CH", "publisher": {"@id": "https://swapback.ch/#h5labs"}}
   ]
 }
 </script>
@@ -98,6 +99,10 @@ h3{font-size:19px;margin:0 0 6px}
 .schritte{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .schritte .karte::before{counter-increment:s;content:counter(s);display:flex;width:32px;height:32px;border-radius:50%;background:var(--gruen);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
 .hell{background:var(--karte);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+/* Erklärvideo: liegt auf dieser Seite, lädt erst beim Abspielen */
+.video{margin:36px 0 0}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--linie);background:#eef2f5}
+.video figcaption{margin-top:10px;font-size:15px;color:var(--weich)}
 /* Zahlen */
 .zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}
 .zahl{font-size:40px;font-weight:800;color:var(--gruen);line-height:1}
@@ -196,6 +201,13 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
         <div class="karte"><h3>Prüfen</h3><p>Vertrauliche Angaben werden auf deinem Computer durch Codes ersetzt. In der Vorschau siehst du genau, was die KI zu sehen bekommt.</p></div>
         <div class="karte"><h3>Antwort erhalten</h3><p>Die Antwort kommt mit den echten Namen zurück. Auf Wunsch gleich als Word- oder Excel-Dokument.</p></div>
       </div>
+      <figure class="video">
+        <video controls preload="none" playsinline width="1920" height="1080" poster="video/swapback-erklaervideo.jpg" aria-describedby="video-text">
+          <source src="video/swapback-erklaervideo.mp4" type="video/mp4">
+          <a href="video/swapback-erklaervideo.mp4">Erklärvideo herunterladen (MP4, 3 MB)</a>
+        </video>
+        <figcaption id="video-text">Swapback in 30 Sekunden: Vertrauliche Angaben werden auf deinem Computer durch Codes ersetzt, bevor etwas an die KI geht. In der Antwort stehen wieder die echten Angaben. Das Video hat Musik, aber keinen gesprochenen Text.</figcaption>
+      </figure>
     </div>
   </section>
 
