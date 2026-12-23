@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swapback – KI nutzen, Kundendaten schützen</title>
-<meta name="description" content="Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
+<meta name="description" content="Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini, Claude, Groq oder Mistral geht. Läuft auf dem eigenen Computer.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://swapback.ch/">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://swapback.ch/">
 <meta property="og:title" content="Swapback – KI nutzen, Kundendaten schützen">
-<meta property="og:description" content="Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor die Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.">
+<meta property="og:description" content="Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor die Nachricht an ChatGPT, Gemini, Claude, Groq oder Mistral geht. Läuft auf dem eigenen Computer.">
 <meta property="og:image" content="https://swapback.ch/og-bild.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
       "@type": "SoftwareApplication",
       "name": "Swapback",
       "url": "https://swapback.ch/",
-      "description": "Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini oder Claude geht. Läuft auf dem eigenen Computer.",
+      "description": "Ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor eine Nachricht an ChatGPT, Gemini, Claude, Groq oder Mistral geht. Läuft auf dem eigenen Computer.",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "inLanguage": "de-CH",
@@ -108,7 +108,6 @@ details{background:var(--karte);border:1px solid var(--linie);border-radius:12px
 summary{cursor:pointer;font-weight:600}
 details p{margin:10px 0 0;color:var(--weich)}
 details ul{margin:8px 0 0;padding-left:20px;color:var(--weich)}
-.aufruf .bald{display:block;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;font-size:.95em}
 .aufruf{background:var(--gruen);color:#fff;border-radius:22px;padding:48px;text-align:center}
 .aufruf h2{color:#fff}
 .aufruf p{max-width:620px;margin:0 auto 26px;opacity:.92}
@@ -161,7 +160,7 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
   <section class="held">
     <div class="breite">
       <h1>KI nutzen, Kunden&shy;daten schützen.</h1>
-      <p class="lead">Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor deine Nachricht an ChatGPT, Gemini oder Claude geht. In der Antwort stehen wieder die echten Angaben. Alles läuft auf deinem eigenen Computer.</p>
+      <p class="lead">Swapback ersetzt Namen, Adressen, Gesundheitsangaben und Passwörter durch Codes, bevor deine Nachricht an ChatGPT, Gemini, Claude, Groq oder Mistral geht. In der Antwort stehen wieder die echten Angaben. Alles läuft auf deinem eigenen Computer.</p>
       <div class="knoepfe">
         <a class="knopf" href="#kaufen">Gratis testen</a>
         <a class="knopf leer" href="#so-gehts">So funktioniert's</a>
@@ -264,12 +263,11 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
   <section id="fragen">
     <div class="breite">
       <h2>Häufige Fragen</h2>
-      <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama). Gemini kannst du mit einem Google-Konto gratis nutzen. Im Gratis-Angebot darf Google die gesendeten Texte zur Verbesserung seiner KI verwenden; es bekommt aber nur die Texte mit Codes.</p></details>
+      <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, Groq und Mistral gratis (nur Anmeldung nötig), ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama). Der Knopf «Holen» führt dich direkt zur Seite, wo du den Schlüssel bekommst. Mit zwei Schlüsseln springt automatisch der zweite Anbieter ein, wenn der erste überlastet ist. Im Gratis-Angebot dürfen manche Anbieter (zum Beispiel Google und Mistral) die gesendeten Texte zur Verbesserung ihrer KI verwenden; sie bekommen aber nur die Texte mit Codes.</p></details>
       <details><summary>Sieht Swapback meine Texte?</summary><p>Nein. Das Programm läuft auf deinem Computer. Es gibt keinen Server von Swapback, über den deine Texte gehen.</p></details>
       <details><summary>Ist der Schutz hundertprozentig?</summary><p>Nein, das kann keine Software versprechen. Darum siehst du vor jedem Senden die Vorschau und kannst fehlende Angaben mit einem Klick schützen.</p></details>
       <details><summary>Darf ich damit Daten von Kunden oder Patienten mit KI bearbeiten?</summary><p>Das hängt von deinem Beruf, deinen Verträgen und den Daten ab, und das musst du selbst abklären. Swapback senkt das Risiko deutlich, macht die Daten aber nicht im rechtlichen Sinn anonym. Für Berufsgeheimnisse (zum Beispiel in Arztpraxen, Anwaltskanzleien oder Treuhand) ist Swapback ein Hilfsmittel, kein Freipass. Verantwortlich für das, was du sendest, bleibst du.</p></details>
       <details><summary>Was brauche ich?</summary><p>Windows 10 oder 11. Für die zusätzliche Prüfung mit lokaler KI sind 16 GB Arbeitsspeicher empfohlen.</p></details>
-      <details><summary>Was kommt als Nächstes?</summary><p>Das nächste Update ist schon fertig und kommt bald über den Microsoft Store, für alle Käufer gratis:</p><ul><li>Zwei weitere KI-Anbieter, die du gratis nutzen kannst: Groq und Mistral (nur Anmeldung nötig).</li><li>Ein Knopf «Holen» neben dem Schlüsselfeld, der dich direkt zur Seite führt, wo du deinen API-Schlüssel bekommst.</li><li>Wenn du willst, merkt sich Swapback deine Schlüssel, verschlüsselt mit deinem Windows-Konto. Dann musst du sie nicht bei jedem Start neu eintragen.</li><li>Mit Schlüsseln für zwei Anbieter springt automatisch der zweite ein, wenn der erste überlastet ist.</li></ul></details>
       <details><summary>Was kostet Swapback?</summary><p>Einmalig CHF 19 im Microsoft Store, ohne Abo. Vorher kannst du Swapback 15 Tage gratis testen. Dazu kommen die Kosten deines KI-Anbieters, die du direkt mit ihm abrechnest. Mit einem Modell auf deinem eigenen Computer (Ollama) fallen diese weg.</p></details>
     </div>
   </section>
@@ -279,7 +277,6 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
       <div class="aufruf">
         <h2>Swapback im Microsoft Store</h2>
         <p>15 Tage gratis testen, danach einmalig CHF 19. Installation und Updates laufen über den Microsoft Store.</p>
-        <p class="bald"><strong>Bald im Update:</strong> Groq und Mistral gratis, Knopf «Holen» für den API-Schlüssel und gemerkte Schlüssel. Für Käufer gratis.</p>
         <a class="knopf" href="https://apps.microsoft.com/detail/9NBD7B1385G6" rel="noopener">Im Microsoft Store holen</a>
         <div class="platzhalter">Fragen? Schreib an h5.labs@hotmail.com</div>
       </div>
