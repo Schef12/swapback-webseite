@@ -217,9 +217,9 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
       <p class="unter">Gemacht für Deutsch und Schweizerdeutsch, auch in Listen, Tabellen und Chats.</p>
       <div class="raster">
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#person"/></svg></div><h3>Namen</h3><p>Vor- und Nachnamen, auch in Mundart und in Listen.</p></div>
-        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen, Wohnorte und Geburtsorte.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#ort"/></svg></div><h3>Adressen und Orte</h3><p>Strassen, Postleitzahlen und rund 3900 Schweizer Orte, wenn im Text eine Person vorkommt.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#telefon"/></svg></div><h3>Telefon und E-Mail</h3><p>Auch ausgeschrieben, z. B. «anna at firma punkt ch».</p></div>
-        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum, Kunden-, Betreibungs- und Aktennummern.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#herz"/></svg></div><h3>Gesundheit</h3><p>Diagnosen und Krankheiten, die sich auf eine Person beziehen.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und Servernamen.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
@@ -240,11 +240,11 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
 
       <h3 style="margin-top:44px">Ehrliche Zahlen aus unseren Tests</h3>
       <div class="zahlen">
-        <div class="karte"><div class="zahl">91–99 %</div><div>der vertraulichen Angaben erkannt, nur mit festen Regeln, je nach Art des Textes</div></div>
-        <div class="karte"><div class="zahl">≈ 98 %</div><div>mit der zusätzlichen Prüfung durch die lokale KI</div></div>
-        <div class="karte"><div class="zahl">2–4 %</div><div>der Wörter werden unnötig ersetzt, z. B. «Support» oder «Teamleiter».</div></div>
+        <div class="karte"><div class="zahl">97–98 %</div><div>der vertraulichen Angaben erkannt, nur mit festen Regeln, in zwei Tests mit je 150 Texten</div></div>
+        <div class="karte"><div class="zahl">85–97 %</div><div>bei Chats in Mundart, sie sind schwieriger. Mails auf Französisch: 80–91 %</div></div>
+        <div class="karte"><div class="zahl">3–5 %</div><div>des übrigen Textes werden unnötig ersetzt, z. B. ein harmloser Ort. In der Antwort steht er wieder richtig.</div></div>
       </div>
-      <p class="hinweis">Keine Software erkennt alles. Darum zeigt Swapback vor jedem Senden, was rausgeht, und lässt dich ergänzen. Gemessen an rund 700 erfundenen Testtexten: Mails, Arztberichte, Listen, Chats in Mundart.</p>
+      <p class="hinweis">Keine Software erkennt alles. Darum zeigt Swapback auf Wunsch vor jedem Senden, was rausgeht, und lässt dich ergänzen. Gemessen mit Version 0.1.5 an 300 erfundenen Texten: Mails, Arztberichte, Tabellen, Chats in Mundart. Deine Texte können besser oder schlechter abschneiden.</p>
     </div>
   </section>
 
@@ -278,7 +278,7 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
       <h2>Häufige Fragen</h2>
       <details><summary>Welche KI kann ich verwenden?</summary><p>Gemini, Groq und Mistral gratis (nur Anmeldung nötig), ChatGPT (OpenAI) und Claude mit deinem eigenen API-Schlüssel, oder ein Modell, das ganz auf deinem Computer läuft (Ollama). Der Knopf «Holen» führt dich direkt zur Seite, wo du den Schlüssel bekommst. Die <a href="anleitung.html">Anleitung mit Bildern</a> zeigt jeden Schritt. Mit zwei Schlüsseln springt automatisch der zweite Anbieter ein, wenn der erste überlastet ist. Im Gratis-Angebot dürfen manche Anbieter (zum Beispiel Google und Mistral) die gesendeten Texte zur Verbesserung ihrer KI verwenden; sie bekommen aber nur die Texte mit Codes.</p></details>
       <details><summary>Sieht Swapback meine Texte?</summary><p>Nein. Das Programm läuft auf deinem Computer. Es gibt keinen Server von Swapback, über den deine Texte gehen.</p></details>
-      <details><summary>Ist der Schutz hundertprozentig?</summary><p>Nein, das kann keine Software versprechen. Darum siehst du vor jedem Senden die Vorschau und kannst fehlende Angaben mit einem Klick schützen.</p></details>
+      <details><summary>Ist der Schutz hundertprozentig?</summary><p>Nein, das kann keine Software versprechen. Darum siehst du auf Wunsch vor jedem Senden die Vorschau und kannst fehlende Angaben mit einem Klick schützen.</p></details>
       <details><summary>Darf ich damit Daten von Kunden oder Patienten mit KI bearbeiten?</summary><p>Das hängt von deinem Beruf, deinen Verträgen und den Daten ab, und das musst du selbst abklären. Swapback senkt das Risiko deutlich, macht die Daten aber nicht im rechtlichen Sinn anonym. Für Berufsgeheimnisse (zum Beispiel in Arztpraxen, Anwaltskanzleien oder Treuhand) ist Swapback ein Hilfsmittel, kein Freipass. Verantwortlich für das, was du sendest, bleibst du.</p></details>
       <details><summary>Was brauche ich?</summary><p>Windows 10 oder 11. Für die zusätzliche Prüfung mit lokaler KI sind 16 GB Arbeitsspeicher empfohlen.</p></details>
       <details><summary>Was kostet Swapback?</summary><p>Einmalig CHF 19 im Microsoft Store, ohne Abo. Vorher kannst du Swapback 15 Tage gratis testen. Dazu kommen die Kosten deines KI-Anbieters, die du direkt mit ihm abrechnest. Mit einem Modell auf deinem eigenen Computer (Ollama) fallen diese weg.</p></details>

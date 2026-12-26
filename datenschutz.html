@@ -14,7 +14,7 @@ main{max-width:760px;margin:0 auto;padding:40px 24px 80px}
 a{color:var(--gruen)}
 .zurueck{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;margin-bottom:28px}
 .zurueck svg{width:26px;height:26px}
-h1{font-size:36px;line-height:1.15;margin:0 0 8px}
+h1{overflow-wrap:break-word;hyphens:auto;font-size:36px;line-height:1.15;margin:0 0 8px}
 h2{font-size:21px;margin:36px 0 8px;padding-top:16px;border-top:1px solid var(--linie)}
 h3{font-size:17px;margin:20px 0 6px}
 .stand{color:var(--weich);margin:0 0 28px}
@@ -27,7 +27,7 @@ li{margin:4px 0}
 <main>
 <a class="zurueck" href="index.html"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b7a68"/><path d="M16 6l8 3v6.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V9z" fill="#fff"/><path d="M12.2 15.8l2.7 2.7 5-5.3" fill="none" stroke="#0b7a68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Swapback</a>
 <h1>Datenschutzerklärung</h1>
-<p class="stand">Stand: 23. Dezember 2026 · nach dem Schweizer Datenschutzgesetz (DSG) und der DSGVO</p>
+<p class="stand">Stand: 26. Dezember 2026 · nach dem Schweizer Datenschutzgesetz (DSG) und der DSGVO</p>
 
 <p>Kurz gesagt: Das Programm «Swapback» läuft auf deinem Computer. Es schickt uns keine Daten, hat keine Nutzungsstatistik und braucht kein Konto bei uns. Deine Nachrichten gehen nur an den KI-Anbieter, den du selbst wählst, und vorher werden vertrauliche Angaben durch Codes ersetzt. Diese Webseite setzt keine Cookies und lädt nichts von fremden Servern.</p>
 
@@ -40,7 +40,8 @@ li{margin:4px 0}
   <li>Swapback läuft vollständig auf deinem Computer. Es gibt keinen Server von Swapback, über den deine Texte gehen, keine Nutzungsstatistik, keine Werbung und kein Benutzerkonto.</li>
   <li>Texte und Dateien (z. B. PDF, Word, Excel), die du einfügst, liest das Programm auf deinem Computer. Vertrauliche Angaben wie Namen, Adressen, Telefonnummern, IBAN oder Gesundheitsangaben werden dort durch Codes ersetzt.</li>
   <li>Welcher Code zu welcher Angabe gehört, steht nur im Arbeitsspeicher deines Computers. Diese Zuordnung wird nirgends gespeichert und ist weg, sobald du Swapback schliesst.</li>
-  <li>Swapback speichert nur Einstellungen auf deinem Computer: gewählter KI-Anbieter und Modell, Darstellung (hell oder dunkel) und ob die lokale Prüfung eingeschaltet ist. Sie liegen im Ordner des Programms in deinem Benutzerprofil und werden beim Deinstallieren entfernt.</li>
+  <li>Swapback speichert Einstellungen auf deinem Computer: gewählter KI-Anbieter und Modell, Darstellung (hell oder dunkel) und ob die lokale Prüfung eingeschaltet ist. Sie liegen im Ordner des Programms in deinem Benutzerprofil und werden beim Deinstallieren entfernt.</li>
+  <li>Begriffe, die du unter «Immer schützen» einträgst, speichert Swapback in der Datei begriffe.dat im Programmordner, unter Windows verschlüsselt mit deinem Windows-Konto. Du löschst sie einzeln in den Einstellungen; beim Deinstallieren werden sie ebenfalls entfernt.</li>
   <li>Deine API-Schlüssel merkt sich Swapback nur, wenn bei «Merken» ein Haken gesetzt ist (Grundeinstellung). Sie liegen dann in der Datei schluessel.dat im Programmordner, verschlüsselt mit deinem Windows-Konto; nur dieses Konto kann sie lesen. Mit «Vergessen» in den Einstellungen löschst du sie, beim Deinstallieren werden sie ebenfalls entfernt. Ohne Haken bleibt der Schlüssel nur im Arbeitsspeicher, solange das Programm offen ist.</li>
   <li>Verwendest du die zusätzliche Prüfung mit lokaler KI (Ollama), läuft auch diese auf deinem Computer. Ollama ist ein eigenständiges Programm eines anderen Anbieters; Swapback spricht nur mit dem Ollama auf deinem eigenen Computer.</li>
 </ul>
