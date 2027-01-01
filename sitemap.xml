@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://swapback.ch/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://swapback.ch/datenschutz.html</loc>
@@ -19,5 +19,29 @@
   <url>
     <loc>https://swapback.ch/anleitung.html</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/treuhand.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/praxis.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/vereine.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/kmu.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/entwickler.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://swapback.ch/aemter.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

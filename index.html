@@ -62,6 +62,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--flaeche)}
 a{color:var(--gruen)}
+@media (prefers-color-scheme: dark){a,a.karte span{color:#4cc4ad!important}.knopf{color:#fff!important}a.knopf.leer{color:#4cc4ad!important;border-color:#4cc4ad!important}.aufruf .knopf{color:#0b7a68!important}a.logo,a.karte{color:var(--text)!important}nav a:not(.knopf),footer a{color:var(--weich)!important}}
 .breite{max-width:1080px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--flaeche) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
 header .breite{display:flex;align-items:center;gap:24px;height:64px}
@@ -94,6 +95,10 @@ h3{font-size:19px;margin:0 0 6px}
 /* Raster */
 .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .raster .karte p{color:var(--weich);font-size:15.5px}
+.drei{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+a.karte{display:block;color:var(--text);text-decoration:none}
+a.karte:hover{border-color:var(--gruen)}
+a.karte span{display:block;margin-top:12px;color:var(--gruen);font-weight:600;font-size:15px}
 .symbol{width:38px;height:38px;border-radius:10px;background:var(--gruen-hell);color:var(--gruen);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .symbol svg{width:20px;height:20px}
 .schritte{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -221,8 +226,8 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#telefon"/></svg></div><h3>Telefon und E-Mail</h3><p>Auch ausgeschrieben, z. B. «anna at firma punkt ch».</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#karte"/></svg></div><h3>Nummern</h3><p>AHV-Nummer, IBAN, Kreditkarte, Geburtsdatum, Kunden-, Betreibungs- und Aktennummern.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#herz"/></svg></div><h3>Gesundheit</h3><p>Diagnosen und Krankheiten, die sich auf eine Person beziehen.</p></div>
-        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und Servernamen.</p></div>
-        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#schluessel"/></svg></div><h3>Passwörter und Schlüssel</h3><p>Zugangsdaten, API-Schlüssel, IP-Adressen und interne Rechnernamen wie srv01.local.</p></div>
+        <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#klammern"/></svg></div><h3>Programmcode</h3><p>Eigene Namen und die meisten Kommentare werden ersetzt. Die KI kann trotzdem helfen.</p></div>
         <div class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#etikett"/></svg></div><h3>Eigene Begriffe</h3><p>Kundennamen, Projektnamen oder Produktnamen, die du selbst einträgst.</p></div>
       </div>
     </div>
@@ -252,12 +257,13 @@ footer .marken{display:block;font-size:12px;margin-top:14px}
     <div class="breite">
       <h2>Für wen</h2>
       <p class="unter">Für alle, die mit KI schneller arbeiten wollen, aber mit Daten anderer Leute zu tun haben.</p>
-      <div class="raster">
-        <div class="karte"><h3>Treuhand und Buchhaltung</h3><p>Mails an Kunden, Zusammenfassungen von Unterlagen, Tabellen mit Namen und Konten.</p></div>
-        <div class="karte"><h3>Praxen und Therapie</h3><p>Berichte und Briefe, damit Namen und Diagnosen nicht bei der KI landen.</p></div>
-        <div class="karte"><h3>Vereine</h3><p>Mitgliederlisten, Einladungen und Helferpläne.</p></div>
-        <div class="karte"><h3>Büros und KMU</h3><p>Offerten, Protokolle und Kundenkorrespondenz.</p></div>
-        <div class="karte"><h3>Entwicklerinnen und Entwickler</h3><p>Hilfe beim Code, ohne Passwörter und Servernamen mitzuschicken.</p></div>
+      <div class="raster drei">
+        <a class="karte" href="treuhand.html"><h3>Treuhand und Buchhaltung</h3><p>Mails an Kunden, Zusammenfassungen von Unterlagen, Tabellen mit Namen und Konten.</p><span>Mehr dazu →</span></a>
+        <a class="karte" href="praxis.html"><h3>Praxen und Therapie</h3><p>Berichte und Briefe, damit Namen und Diagnosen nicht bei der KI landen.</p><span>Mehr dazu →</span></a>
+        <a class="karte" href="vereine.html"><h3>Vereine</h3><p>Mitgliederlisten, Einladungen und Helferpläne.</p><span>Mehr dazu →</span></a>
+        <a class="karte" href="kmu.html"><h3>Büros und KMU</h3><p>Offerten, Protokolle und Kundenkorrespondenz.</p><span>Mehr dazu →</span></a>
+        <a class="karte" href="entwickler.html"><h3>Entwicklerinnen und Entwickler</h3><p>Hilfe beim Code, ohne Passwörter und API-Schlüssel mitzuschicken.</p><span>Mehr dazu →</span></a>
+        <a class="karte" href="aemter.html"><h3>Gemeinden und Ämter</h3><p>Briefe in einfacher Sprache und Listen, ohne Namen und Aktennummern mitzuschicken.</p><span>Mehr dazu →</span></a>
       </div>
     </div>
   </section>

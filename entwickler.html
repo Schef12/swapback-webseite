@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI beim Programmieren – Swapback</title>
+<meta name="description" content="Code mit KI besprechen: Swapback ersetzt Passwörter, API-Schlüssel, IP-Adressen und eigene Variablennamen durch Codes, bevor der Text an die KI geht.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://swapback.ch/entwickler.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swapback">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://swapback.ch/entwickler.html">
+<meta property="og:title" content="KI beim Programmieren – Swapback">
+<meta property="og:description" content="Code mit KI besprechen: Swapback ersetzt Passwörter, API-Schlüssel, IP-Adressen und eigene Variablennamen durch Codes, bevor der Text an die KI geht.">
+<meta property="og:image" content="https://swapback.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Swapback", "item": "https://swapback.ch/"}, {"@type": "ListItem", "position": 2, "name": "Entwicklerinnen und Entwickler", "item": "https://swapback.ch/entwickler.html"}]}</script>
+<link rel="stylesheet" href="fuer.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="schild" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b7a68"/><path d="M16 6l8 3v6.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V9z" fill="#fff"/><path d="M12.2 15.8l2.7 2.7 5-5.3" fill="none" stroke="#0b7a68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+  <div class="breite">
+    <a class="logo" href="/"><svg aria-hidden="true"><use href="#schild"/></svg>Swapback</a>
+    <nav>
+      <a href="/#so-gehts">So funktioniert's</a>
+      <a href="/#vertrauen">Sicherheit</a>
+      <a href="/#fuer-wen">Für wen</a>
+      <a href="/#fragen">Fragen</a>
+      <a class="knopf" href="https://apps.microsoft.com/detail/9NBD7B1385G6?cid=website-entwickler-kopf" rel="noopener">Gratis testen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="held">
+    <div class="breite">
+      <p class="pfad"><a href="/#fuer-wen">Für wen</a> › Entwicklerinnen und Entwickler</p>
+      <h1>KI beim Program&shy;mieren, ohne Passwörter mit&shy;zuschicken.</h1>
+      <p class="lead">Schnell einen Fehler in die KI kopiert, und das Datenbank-Passwort ist dabei. Swapback ersetzt Zugangsdaten und eigene Namen im Code, bevor etwas rausgeht.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="https://apps.microsoft.com/detail/9NBD7B1385G6?cid=website-entwickler-oben" rel="noopener">Gratis testen</a>
+        <a class="knopf leer" href="/#so-gehts">So funktioniert's</a>
+      </div>
+      <small>Für Windows 10 und 11 · 15 Tage gratis, danach einmalig CHF 19 · Mit deinem eigenen KI-Zugang</small>
+
+      <div class="ablauf">
+        <div class="karte"><div class="titel">Das schreibst du</div><p>Warum bricht die Verbindung ab?<br><br><span class="zeile">server = "<span class="wert">db01.muster.ch</span>"</span><span class="zeile"><span class="wert">backup</span> = "<span class="wert">10.20.3.14</span>"</span><span class="zeile"><span class="wert">password</span> = "<span class="wert">Sommer2026!</span>"</span><span class="zeile">connect(server, <span class="wert">password</span>, timeout=5)</span></p></div>
+        <div class="pfeil" aria-hidden="true">→</div>
+        <div class="karte mitte"><div class="titel">Das sieht die KI</div><p>Warum bricht die Verbindung ab?<br><br><span class="zeile">server = "<span class="code">TERMEBA59F</span>"</span><span class="zeile"><span class="code">CODEE103A3</span> = "<span class="code">IP2572E6</span>"</span><span class="zeile"><span class="code">CODE935028</span> = "<span class="code">KEY9314AC</span>"</span><span class="zeile">connect(server, <span class="code">CODE935028</span>, timeout=5)</span></p></div>
+        <div class="pfeil" aria-hidden="true">→</div>
+        <div class="karte"><div class="titel">Das bekommst du zurück</div><p>Nach 5 Sekunden ohne Antwort gibt der Aufruf auf. Prüf zuerst, ob <span class="wert">db01.muster.ch</span> erreichbar ist, und erhöhe dann den Wert:<br><br><span class="zeile">connect(server, <span class="wert">password</span>, timeout=30)</span></p></div>
+      </div>
+      <p class="klein">In diesem Beispiel ist <strong>db01.muster.ch</strong> unter «Immer schützen» eingetragen. Ohne Eintrag ginge dieser Servername im Klartext mit. Alle Angaben im Beispiel sind erfunden.</p>
+    </div>
+  </section>
+
+  <section class="hell">
+    <div class="breite">
+      <h2>Wobei dir die KI hilft</h2>
+      <p class="unter">Drei Aufgaben zum Ausprobieren. Den Auftrag kannst du so übernehmen.</p>
+      <div class="raster">
+        <div class="karte"><h3>Fehler finden</h3><p>Code und Fehlermeldung einfügen: «Warum passiert das, und wie behebe ich es?»</p></div>
+        <div class="karte"><h3>Code erklären lassen</h3><p>Datei anhängen: «Erklär mir, was diese Funktion macht, Schritt für Schritt.»</p></div>
+        <div class="karte"><h3>Tests schreiben</h3><p>«Schreib Tests für diese Funktion, auch für leere und falsche Eingaben.»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="breite zwei">
+      <div>
+        <h2>Was geschützt wird</h2>
+        <ul class="liste">
+          <li>Passwörter, Tokens und API-Schlüssel</li>
+          <li>Zugangsdaten in Verbindungs-Adressen</li>
+          <li>IP- und MAC-Adressen</li>
+          <li>Interne Rechnernamen wie srv01.local</li>
+          <li>Eigene Variablennamen und die meisten Kommentare</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Worauf du achten musst</h2>
+        <p class="hinweis">Servernamen mit gewöhnlicher Internet-Adresse, zum Beispiel db01.muster.ch, erkennt Swapback nicht von selbst. Trag deine Domain oder den Servernamen unter «Immer schützen» ein. Ganz kurzen Code und einzelne Kommentare erkennt Swapback nicht immer als Code. Setz darum eine Zeile mit ``` darüber und eine darunter. Der Aufbau deines Codes bleibt für die KI sichtbar, sonst könnte sie nicht helfen. Ein Passwort, das schon einmal irgendwo gelandet ist, solltest du trotzdem wechseln.</p>
+        <p class="klein">Keine Software erkennt alles. Wie gut Swapback in unseren Tests war, steht bei den <a href="/#vertrauen">ehrlichen Zahlen</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hell">
+    <div class="breite">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Funktioniert der Code aus der Antwort noch?</summary><p>Swapback setzt in der Antwort die echten Namen und Werte wieder ein. Prüf den Code trotzdem, bevor du ihn übernimmst. KI macht Fehler.</p></details>
+      <details><summary>Gibt es eine Erweiterung für meinen Editor?</summary><p>Nein. Swapback ist ein eigenes Windows-Fenster. Du fügst den Code ein oder hängst die Datei an.</p></details>
+      <p class="klein"><a href="/#fragen">Alle Fragen und Antworten</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="breite">
+      <div class="aufruf">
+        <h2>Probier es mit erfundenen Daten aus</h2>
+        <p>15 Tage gratis testen, danach einmalig CHF 19. Installation und Updates laufen über den Microsoft Store.</p>
+        <a class="knopf" href="https://apps.microsoft.com/detail/9NBD7B1385G6?cid=website-entwickler-unten" rel="noopener">Im Microsoft Store holen</a>
+      </div>
+      <h3 style="margin:56px 0 14px">Swapback für andere</h3>
+      <div class="andere">
+        <a href="treuhand.html">Treuhand und Buchhaltung</a>
+        <a href="praxis.html">Praxen und Therapie</a>
+        <a href="vereine.html">Vereine</a>
+        <a href="kmu.html">Büros und KMU</a>
+        <a href="aemter.html">Gemeinden und Ämter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="breite">
+    <span>© 2026 H5Labs</span>
+    <a href="mailto:h5.labs@hotmail.com">h5.labs@hotmail.com</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+  </div>
+  <p class="breite marken">ChatGPT ist eine Marke von OpenAI, Gemini von Google, Claude von Anthropic, Windows und Microsoft Store von Microsoft. Swapback ist mit diesen Unternehmen nicht verbunden.</p>
+</footer>
+</body>
+</html>
